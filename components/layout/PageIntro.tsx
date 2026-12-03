@@ -34,7 +34,7 @@ export default function PageIntro({
   const text = lead === undefined ? page.body : lead;
 
   return (
-    <header className="border-b border-gold-500/12 bg-ink-950 pt-[132px] pb-16">
+    <header className="instrument-intro border-b border-gold-500/12 bg-ink-950 pt-[132px] pb-16">
       <div className="mx-auto w-full max-w-[1180px] px-6">
         <Link
           href={localePath(locale)}

@@ -8,7 +8,7 @@ import HeroTilt from "@/components/motion/HeroTilt";
 import Magnet from "@/components/motion/Magnet";
 import Spotlight from "@/components/motion/Spotlight";
 import SplitHeadline from "@/components/motion/SplitHeadline";
-import WireCube from "@/components/motion/WireCube";
+import LogoKey from "./LogoKey";
 import HeroCircuit from "./HeroCircuit";
 
 function ArrowRight() {
@@ -90,16 +90,16 @@ export default function Hero({ locale }: { locale: Locale }) {
           <span className="hero-mark" data-parallax="0.05" aria-hidden="true" />
         </div>
 
-        <WireCube />
+
 
         <HeroParallax />
         <HeroTilt />
 
         <div
           data-parallax="-0.04"
-          className="relative z-[2] mx-auto w-full max-w-[1180px] px-6"
+          className="drive-layout relative z-[2] mx-auto w-full max-w-[1180px] px-6"
         >
-          <div className="max-w-[820px]">
+          <div className="drive-copy">
             <span
               className="hero-stagger mb-6 flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] uppercase"
               style={{ "--d": "120ms" } as CSSProperties}
@@ -158,6 +158,7 @@ export default function Hero({ locale }: { locale: Locale }) {
               </Magnet>
             </div>
           </div>
+          <LogoKey locale={locale} />
         </div>
       </div>
 

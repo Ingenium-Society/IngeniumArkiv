@@ -83,6 +83,7 @@ export default function MachineOrbit() {
     const root = anchor.current?.closest(".machine");
     const scene = root?.querySelector<HTMLElement>(".machine__scene");
     const stage = root?.querySelector<HTMLElement>(".machine__stage");
+    const attitude = root?.querySelector<HTMLElement>("[data-attitude]");
     const svg = overlay.current;
     if (!root || !scene || !stage || !svg) return;
 
@@ -140,6 +141,11 @@ export default function MachineOrbit() {
 
       stage.style.setProperty("--pitch", `${pitch.toFixed(3)}deg`);
       stage.style.setProperty("--yaw", `${yaw.toFixed(3)}deg`);
+
+      if (attitude) {
+        const reading = `X ${Math.round(pitch)}° / Z ${Math.round(yaw) % 360}°`;
+        if (attitude.textContent !== reading) attitude.textContent = reading;
+      }
 
       const cp = Math.cos(pitch * DEG);
       const sp = Math.sin(pitch * DEG);

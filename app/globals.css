@@ -1817,3 +1817,131 @@ body {
     display: none;
   }
 }
+
+/* Instrument face, machined enclosure and oscilloscope. */
+.hero-scene {
+  background: radial-gradient(ellipse at 75% 46%, #2a3047, transparent 48%), #0b0e1c;
+}
+.hero-scene .hero-mark { display: none; }
+.drive-layout { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; }
+.drive-copy { position: relative; z-index: 1; }
+.drive-copy h1 { font-size: clamp(3.3rem, 5.9vw, 5rem); letter-spacing: -.055em; }
+.drive-copy h1 em { display: block; color: #cebb7a; }
+.drive-copy p { max-width: 36rem; line-height: 1.65; }
+.drive-instrument { position: relative; pointer-events: none; transform: translateZ(32px); }
+.drive-drawing { display: block; width: 100%; overflow: visible; }
+.drive-gear { animation: drive-turn 24s linear infinite; }
+.drive-wave { animation: drive-signal 1.9s linear infinite; }
+@keyframes drive-turn { to { transform: rotate(360deg); } }
+@keyframes drive-signal { to { transform: translateX(-66px); } }
+.drive-hub-title { font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 600; letter-spacing: -.055em; }
+.nav-machine, .instrument-intro {
+  background-color: #0c101e;
+  background-image: radial-gradient(ellipse at 75% 60%, #32384d77, transparent 60%), linear-gradient(#afb7cd09 1px, transparent 1px), linear-gradient(90deg,#afb7cd09 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+}
+.machine__link { background: #101524ed; border-color: #b8a95d55; border-radius: 4px; }
+.machine__link span:last-child { color: #b7bfd5; }
+@media (max-width: 760px) {
+  .hero-scene__inner { position: relative; width: 100%; padding: 100px 0 72px; }
+  .drive-layout { grid-template-columns: 1fr; }
+  .drive-copy h1 { font-size: clamp(2.5rem, 8.8vw, 3.6rem); }
+  .drive-instrument { width: min(82vw, 360px); margin: 0 auto; }
+  .drive-copy p { margin-bottom: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drive-gear, .drive-wave { animation: none; }
+}
+.machine__component { position: absolute; inset: 0; transform-style: preserve-3d; }
+.machine__component .section__svg { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-unit] .machine__component { animation: gear-spin var(--period) linear infinite; }
+}
+.machine-attitude {
+  position: absolute; top: 0; right: 0; display: grid; gap: .35rem;
+  padding: .7rem 1rem; border-left: 2px solid #b8a95d;
+  background: #131829; color: #d9ce9f; font: .78rem var(--font-jbmono), monospace;
+  letter-spacing: .07em; pointer-events: none;
+}
+.machine-attitude span { color: #afb8cc; }
+@media (max-width: 1023px) { .drive-hub-title { margin: 1rem 0 1.5rem; } }
+
+/* The logo key has a fixed socket, a stepped brass rim and a raised face. */
+.key-stage { display: grid; place-items: center; padding: 3rem 0; perspective: 850px; }
+.logo-key { width: min(68%, 330px); aspect-ratio: 1; display: block; perspective: 780px; border-radius: 24%; }
+.key-pose, .key-base, .key-rim, .key-face { position: absolute; inset: 0; border-radius: 23%; }
+.key-pose { transform-style: preserve-3d; transform: rotateX(var(--key-x,10deg)) rotateY(var(--key-y,-14deg)) rotateZ(-7deg); transition: transform .22s ease-out; }
+.key-base { transform: translateZ(-14px) translateY(10px); background: linear-gradient(135deg,#9397a5,#272c41 22%,#11131f 62%,#6a6e81); box-shadow: 13px 24px 30px #040611a6, inset 0 0 0 2px #878893; }
+.key-rim { inset: 3%; background: linear-gradient(125deg,#fff4c4,#ac9254 24%,#51462b 44%,#ebd396 78%,#675635); box-shadow: 0 5px 0 #695a39,0 8px 0 #373344; }
+.key-face { inset: 5%; display: grid; place-items: center; transform-style: preserve-3d; transform: translateZ(8px); transition: transform .16s; background: repeating-linear-gradient(105deg,transparent 0 2px,#ffffff04 3px 4px),linear-gradient(145deg,#454b63,#22283e 46%,#111525 87%); box-shadow: inset 1px 2px 2px #b5b7bd88,inset -2px -2px 3px #03050a,0 5px 0 #131626; }
+.logo-key:active .key-face { transform: translateZ(1px) translateY(4px); }
+.key-mark { width: 53%; height: 53%; background: url('/logo/logo-mark-light.png') center/contain no-repeat; filter: drop-shadow(1px 2px 0 #847044) drop-shadow(2px 4px 0 #554831) drop-shadow(3px 6px 3px #080b15); transform: translateZ(12px); }
+.key-inscription { position: absolute; bottom: 12%; font: .68rem var(--font-jbmono), monospace; letter-spacing: .22em; color: #c4b78d; }
+.orbital-hub { padding: clamp(3rem,7vh,6rem) max(16px,calc((100% - 1160px)/2)); scroll-margin-top: 60px; border-top: 1px solid #b8a95d38; }
+.diagram-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.diagram-heading span { font: .8rem var(--font-jbmono),monospace; color: #b4b9ca; }
+.orbit-diagram { position: relative; height: clamp(480px,62vw,640px); background: radial-gradient(ellipse at center,#373d5477,transparent 64%); }
+.orbit-view { position: absolute; inset: 0; perspective: 1300px; cursor: grab; touch-action: pan-y; }
+.orbit-view:active { cursor: grabbing; }
+.orbit-reticle { position: absolute; width: min(60%,570px); aspect-ratio: 1; top: 50%; left: 50%; translate: -50% -50%; border: 1px dashed #b4a87855; border-radius: 50%; }
+.gimbal { position: absolute; width: min(56%,530px); aspect-ratio: 1; top: 50%; left: 50%; translate: -50% -50%; transform-style: preserve-3d; }
+.bearing,.bearing-rotor,.bearing-crown,.bearing-wall { position: absolute; inset: 0; transform-style: preserve-3d; border-radius: 50%; }
+.bearing-rotor { container-type: inline-size; animation: gear-spin var(--period) linear infinite var(--direction); }
+.bearing-wall,.bearing-crown { mask: radial-gradient(closest-side,transparent 86%,black 86.6%); }
+.bearing-wall { background: conic-gradient(#282c40,#a09880,#232738,#8a8172,#282c40); transform: translateZ(-6px); }
+.bearing-crown { background: repeating-conic-gradient(transparent 0deg 4deg,#12162399 4deg 4.5deg),conic-gradient(#b6bbc6,#555c75 60deg,#ded7bc 122deg,#5e6276 218deg,#d7cdb1 301deg,#b6bbc6); border: 2px solid #bec1ca; box-shadow: inset 0 0 0 3px #363b50,inset 0 0 0 5px #a7a395; }
+.bearing[data-lit=true] .bearing-crown { background-color: #d8b755; background-blend-mode: multiply,luminosity; border-color: #f3dfa3; }
+.bearing-pivot { position: absolute; top: 50%; left: 50%; width: 5%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 35% 28%,#ffefbc,#ab9056 44%,#282a37 65%,#bfb594 80%); }
+.orbit-core { position: absolute; inset: 39%; border-radius: 50%; background: radial-gradient(circle at 32% 23%,#fff3bb,#c0a35d 28%,#5f4e31 51%,#232430 70%,#c4b483 94%); box-shadow: 0 0 28px #d3ba762d; }
+.bearing--drive .bearing-crown {
+  mask: radial-gradient(closest-side,transparent 76%,black 77% 94%,transparent 95%), repeating-conic-gradient(black 0deg 6deg,transparent 6deg 12deg);
+  mask-composite: add;
+}
+.bearing--drive .bearing-rotor {
+  mask: radial-gradient(closest-side,transparent 76%,black 77%);
+}
+.bearing--encoder .bearing-crown {
+  background: repeating-conic-gradient(#e1d29c 0deg 1.6deg,#242c40 1.6deg 4deg,#8d7952 4deg 5deg);
+}
+.bearing--cradle .bearing-wall { transform: translateZ(-10px); }
+.orbit-core::after { content: ""; position: absolute; inset: 20%; background: url('/logo/logo-mark-light.png') center/contain no-repeat; filter: drop-shadow(0 2px 2px #45361d); }
+.orbit-core[data-lit=true] { outline: 2px solid #efe3ac; }
+.model-pin { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.diagram-leaders,.diagram-nav { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.diagram-leaders path { fill: none; stroke: #a6a18a; stroke-width: 1; }
+.diagram-leaders circle { fill: #23283a; stroke: #e7d395; stroke-width: 1.5; }
+.diagram-leaders g[data-lit=true] path { stroke: #f0d891; stroke-width: 1.5; }
+.diagram-leaders g[data-lit=true] circle { fill: #f0d891; }
+.diagram-label { position: absolute; translate: 0 -50%; pointer-events: auto; display: grid; padding: .5rem .8rem; min-height: 44px; background: #101421ed; border-bottom: 1px solid #88836b; }
+.diagram-label[data-side=left] { text-align: right; }
+.diagram-label[data-lit=true],.diagram-label:focus-visible { border-color: #e4ce8c; color: #f1dea5; }
+.diagram-label strong { font-size: clamp(.98rem,2vw,1.35rem); font-weight: 550; }
+.diagram-label small { font: .75rem var(--font-jbmono),monospace; color: #b9bbca; }
+[data-label=frame] { right: 77%; top: 36%; }
+[data-label=cradle] { right: 69%; top: 82%; }
+[data-label=drive] { left: 67%; top: 13%; }
+[data-label=encoder] { left: 81%; top: 48%; }
+[data-label=core] { left: 73%; top: 79%; }
+@media (max-width: 760px) {
+ .diagram-heading { display: block; }
+ .orbit-diagram { height: clamp(415px,105vw,550px); }
+ .gimbal { width: 70%; }
+ .orbit-reticle { width: 78%; }
+ .diagram-label { padding: .35rem .5rem; }
+ .diagram-label small { font-size: .69rem; }
+ [data-label=frame] { right: auto; left: 1%; top: 23%; }
+ [data-label=cradle] { right: auto; left: 4%; top: 82%; }
+ [data-label=drive] { left: auto; right: 5%; top: 14%; }
+ [data-label=encoder] { left: auto; right: 0; top: 59%; }
+ [data-label=core] { left: auto; right: 5%; top: 86%; }
+ .key-stage { padding: 2rem 0 1rem; }
+ .logo-key { width: min(52vw,235px); }
+}
+@media (prefers-reduced-motion: reduce) {
+ .bearing-rotor { animation: none; }
+ .key-pose { transform: rotateZ(-5deg); transition: none; }
+ .gimbal,.key-face { transition: none; }
+}
+.gyro-surface { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
+.orbit-diagram[data-renderer=webgl] .gyro-surface { visibility: visible; }
+.orbit-diagram[data-renderer=webgl] .gimbal { display: none; }
